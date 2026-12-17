@@ -829,7 +829,7 @@
   pointer-events: none;
 }
 .about-cta__inner:hover::after { opacity: 1; }
-.about-cta__inner > * { position: relative; z-index: 1; }
+.about-cta__inner > * { position: relative; z-index: 1; min-width: 0; }
 .about-cta h2 { color: #fff; font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.5rem); margin-bottom: 14px; text-wrap: balance; }
 .about-cta p { font-size: 14.5px; line-height: 1.75; color: var(--brand-pale-blue); max-width: 560px; }
 .about-cta__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -843,7 +843,7 @@
   transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease);
 }
 .about-cta__card:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(109, 190, 69, 0.45); transform: translateY(-3px); }
-.about-cta__card div { display: flex; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--brand-light-blue); }
+.about-cta__card > div { display: flex; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--brand-light-blue); }
 .about-cta__card svg { width: 18px; height: 18px; color: var(--brand-green); margin-top: 2px; }
 .about-cta__card b { display: block; color: #fff; font-family: var(--font-display); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
 .about-cta__card a:hover { color: #fff; text-decoration: underline; }
@@ -867,7 +867,13 @@
   .tech-panel { position: static; }
   .founder-photo { max-width: 380px; }
   .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-cta__inner { grid-template-columns: 1fr; }
+  .about-cta__inner { grid-template-columns: minmax(0, 1fr); }
+  /* Stack the card label above its value on tablet/mobile and let long
+     emails wrap — the generic `.about-cta__card div` flex rule otherwise
+     puts label and value on one line and blows out the narrow track. */
+  .about-cta__card > div > div { display: block; min-width: 0; }
+  .about-cta__card svg { flex: 0 0 auto; }
+  .about-cta__card a { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 640px) {
@@ -880,6 +886,7 @@
   .journey__node { width: 40px; height: 40px; font-size: 11px; }
   .philosophy-grid { grid-template-columns: 1fr; }
   .about-cta__actions .btn { width: 100%; }
+  .about-cta__inner { padding: 30px 22px; }
 }
 
 /* Technology section title (previously an inline style) */
