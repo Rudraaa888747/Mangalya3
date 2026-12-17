@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'none'">
+  <title>Mangalya 3PL Services — Capability Deck</title>
+  <meta name="description" content="Capability overview of Mangalya 3PL Services: warehousing, inventory management, order fulfilment, transportation, last-mile delivery, returns and just-in-time supply across 2 states.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="assets/img/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="assets/css/fonts.min.css">
+
+  <style>
+    :root {
+      /* Mangalya corporate palette: Deep Navy #12304F · Corporate Blue #1F6FB2 ·
+         Fresh Green #6DBE45 · Dark Green #2F7A1F · Light Blue #E4EEF8 ·
+         Soft Green #9BD27F · Off White #F5F7F3 · Pale Blue #CFE0F0 ·
+         Slate Grey #4A5A6A · Muted Grey #6A7886 · Border Grey #DCE3EA */
+      --navy: #12304F;
+      --brand-blue: #1F6FB2;
+      --brand-green: #6DBE45;
+      --dark-green: #2F7A1F;
+      --soft-green: #9BD27F;
+      --pale-blue: #CFE0F0;
+      --light-blue: #E4EEF8;
+      --ink: #4A5A6A;
+      --muted-grey: #6A7886;
+      --line: #DCE3EA;
+      --bg: #F5F7F3;
+      --font-d: "Poppins", "Segoe UI", system-ui, sans-serif;
+      --font-b: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-b);
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-d); color: var(--navy); margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .toolbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .toolbar__inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar__brand { display: flex; align-items: center; gap: 10px; }
+    .toolbar__logo { height: 42px; width: auto; display: block; }
+    .cover__logo { background: #fff; border-radius: 12px; padding: 8px 14px; height: 58px; width: auto; margin-bottom: 24px; box-sizing: border-box; display: block; }
+    .mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--navy);
+      display: grid; place-items: center; position: relative;
+    }
+    .mark::after {
+      content: ""; position: absolute; right: -3px; bottom: -3px;
+      width: 11px; height: 11px; border-radius: 3px;
+      background: var(--brand-green); border: 2px solid #fff;
+    }
+    .mark span { color: #fff; font-family: var(--font-d); font-weight: 700; font-size: 20px; }
+    .toolbar__name { font-family: var(--font-d); font-weight: 700; font-size: 15px; letter-spacing: 0.06em; color: var(--navy); }
+    .toolbar__name small { display: block; font-size: 8.5px; letter-spacing: 0.28em; color: var(--brand-blue); }
+    .toolbar__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 40px; padding: 0 16px; border-radius: 8px;
+      font-family: var(--font-d); font-size: 12.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    }
+    .btn--primary { background: linear-gradient(135deg, #84d45e, #6dbe45 48%, #57a934); color: var(--navy); }
+    .btn--primary:hover { background: var(--dark-green); color: #fff; }
+    .btn--outline { background: #fff; border-color: var(--line); color: var(--navy); }
+    .btn--outline:hover { border-color: var(--navy); }
+    .btn svg { width: 15px; height: 15px; }
+
+    .page {
+      width: min(900px, 100%);
+      margin: 26px auto 60px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -40px rgba(18, 48, 79, 0.35);
+    }
+    .cover {
+      background: var(--navy);
+      color: var(--pale-blue);
+      padding: 42px 46px 38px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::after {
+      content: ""; position: absolute; right: -70px; bottom: -90px;
+      width: 280px; height: 280px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.07);
+    }
+    .cover__eyebrow {
+      display: inline-block; font-family: var(--font-d); font-size: 10px;
+      font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--soft-green); margin-bottom: 14px;
+    }
+    .cover h1 { color: #fff; font-size: 31px; max-width: 600px; margin-bottom: 12px; letter-spacing: -0.025em; }
+    .cover h1 span { color: var(--brand-green); }
+    .cover p { font-size: 13.5px; color: var(--pale-blue); max-width: 590px; }
+    .cover__meta {
+      margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; flex-wrap: wrap; gap: 10px 26px;
+      font-size: 11.5px; color: var(--pale-blue);
+    }
+    .cover__meta b { color: #fff; font-weight: 600; }
+
+    .body { padding: 36px 46px 44px; }
+    .section { margin-bottom: 32px; }
+    .section:last-child { margin-bottom: 0; }
+    .section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .section h2 { font-size: 17px; }
+    .section__note { font-size: 11px; color: var(--ink); }
+    .lead { font-size: 13px; color: var(--ink); margin-bottom: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 9px;
+      padding: 12px 14px; background: #fff;
+    }
+    .card h3 { font-size: 12.5px; margin-bottom: 4px; }
+    .card p { font-size: 11px; line-height: 1.5; color: var(--ink); }
+
+    .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .stat {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 9px;
+      padding: 12px 10px; text-align: center;
+    }
+    .stat b { display: block; font-family: var(--font-d); font-size: 19px; color: var(--navy); line-height: 1; }
+    .stat b span { color: var(--dark-green); }
+    .stat small { font-size: 9.5px; color: var(--ink); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--bg); font-family: var(--font-d); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+    td { color: var(--ink); }
+    td b { color: var(--ink); font-weight: 600; }
+
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .step { border-top: 2px solid var(--dark-green); padding-top: 8px; }
+    .step b { display: block; font-family: var(--font-d); font-size: 10px; color: var(--dark-green); letter-spacing: 0.06em; }
+    .step h3 { font-size: 11.5px; margin: 2px 0 3px; }
+    .step p { font-size: 10px; color: var(--ink); line-height: 1.45; }
+
+    .contact {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px;
+      background: var(--navy); color: var(--pale-blue); border-radius: 12px;
+      padding: 22px 24px; margin-top: 6px;
+    }
+    .contact h2 { color: #fff; font-size: 17px; margin-bottom: 6px; }
+    .contact p { font-size: 11.5px; color: var(--pale-blue); }
+    .contact__list { font-size: 11px; line-height: 1.6; }
+    .contact__list b { color: #fff; }
+    .contact__list div { margin-bottom: 8px; }
+    .contact__cta { align-self: center; justify-self: end; text-align: right; }
+    .contact__cta .btn { min-height: 36px; font-size: 11px; }
+
+    .disclaimer {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-size: 9.5px; color: var(--muted-grey); line-height: 1.55;
+    }
+
+    @media (max-width: 700px) {
+      .cover { padding: 30px 24px; }
+      .cover h1 { font-size: 23px; }
+      .body { padding: 24px; }
+      .grid-3, .grid-2, .stats { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .contact__cta { justify-self: start; text-align: left; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; font-size: 10.5pt; }
+      .toolbar { display: none !important; }
+      .page {
+        width: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+      }
+      .cover { padding: 24px 26px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cover h1 { font-size: 24pt; }
+      .body { padding: 20px 26px 0; }
+      .section { break-inside: avoid; margin-bottom: 18px; }
+      .card, .stat, .step, table, tr { break-inside: avoid; }
+      .contact { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { text-decoration: none; }
+      .section--services { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar__inner">
+      <div class="toolbar__brand">
+        <img class="toolbar__logo" src="assets/img/mangalya-logo-horizontal-full-colour-600w.png" alt="Mangalya 3PL Services" width="600" height="156">
+      </div>
+      <div class="toolbar__actions">
+        <a class="btn btn--outline" id="backToWebsite" href="index.html">← Back to website</a>
+        <button class="btn btn--primary" id="printPageBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="cover">
+      <img class="cover__logo" src="assets/img/mangalya-logo-horizontal-full-colour-600w.png" alt="Mangalya 3PL Services" width="600" height="156">
+      <span class="cover__eyebrow">Capability Overview · 2026</span>
+      <h1>Integrated 3PL &amp; <span>Supply Chain Solutions</span> Across India</h1>
+      <p>
+        Mangalya 3PL Services provides end-to-end third-party logistics — warehousing, inventory management,
+        CFA and depot operations, transportation, order fulfilment, last-mile delivery, returns management
+        and just-in-time supply.
+      </p>
+      <div class="cover__meta">
+        <span><b>27+ years</b> — Hemal Soni, Proprietor (CNF, logistics &amp; supply-chain IT)</span>
+        <span><b>2 states</b> — 11+ depots operated</span>
+        <span><b>Ahmedabad, Gujarat</b> · Corporate office</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <section class="section">
+        <div class="section__head">
+          <h2>At a Glance</h2>
+          <span class="section__note">Corporate 3PL partner</span>
+        </div>
+        <div class="stats" style="margin-bottom:14px">
+          <div class="stat"><b>27<span>+</span></b><small>Years — Hemal Soni, Proprietor (professional experience)</small></div>
+          <div class="stat"><b>11<span>+</span></b><small>Depots operated across 2 states</small></div>
+          <div class="stat"><b>8,900<span>+</span></b><small>Dealers &amp; distributors served</small></div>
+          <div class="stat"><b>251 T+</b><small>Daily dispatch capacity</small></div>
+          <div class="stat"><b>151<span>+</span></b><small>Transporters in the network</small></div>
+          <div class="stat"><b>241<span>+</span></b><small>People — on-roll &amp; off-roll</small></div>
+        </div>
+        <p class="lead">
+          We work with manufacturers, pharmaceutical companies, FMCG brands, agrochemical businesses,
+          distributors and e-commerce operators. Our operating model is built around your volumes, SKU profile,
+          locations and service levels — with documented processes and transparent reporting.
+        </p>
+      </section>
+
+      <section class="section section--services">
+        <div class="section__head">
+          <h2>Core Services</h2>
+          <span class="section__note">Warehousing to last-mile</span>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Warehousing &amp; Storage</h3><p>General and dedicated warehousing, palletised storage, handling, documentation and dispatch support.</p></div>
+          <div class="card"><h3>Inventory Management</h3><p>Daily stock monitoring, batch and expiry control, FIFO/FEFO, reconciliation and inventory MIS.</p></div>
+          <div class="card"><h3>Order Fulfilment</h3><p>Picking, packing, verification, dispatch planning, documentation and order status reporting.</p></div>
+          <div class="card"><h3>Transport &amp; Distribution</h3><p>Primary and secondary transportation, FTL/PTL coordination, route planning and POD tracking.</p></div>
+          <div class="card"><h3>Last-Mile Delivery</h3><p>Distributor and retailer servicing, delivery scheduling, status monitoring and exception reporting.</p></div>
+          <div class="card"><h3>Returns &amp; Reverse Logistics</h3><p>Collection, verification, segregation, documentation and return-to-stock coordination.</p></div>
+          <div class="card"><h3>Just-in-Time Supply</h3><p>Planned replenishment, dispatch synchronisation and scheduled deliveries for uninterrupted operations.</p></div>
+          <div class="card"><h3>CFA &amp; Depot Management</h3><p>End-to-end carrying &amp; forwarding agent operations, depot administration and distributor servicing.</p></div>
+          <div class="card"><h3>Complete 3PL Outsourcing</h3><p>End-to-end CNF and 3PL from inbound to returns — all core services under one SLA, one contract and one reporting rhythm.</p></div>
+        </div>
+        <p style="margin-top:12px;font-size:11.5px;color:var(--muted-grey)">Also available: warehouse and real-estate consultancy, and corporate gifting logistics.</p>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Our Network</h2>
+          <span class="section__note">Coverage confirmed per project scope</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th style="width:22%">Region</th><th>States / locations</th><th style="width:26%">Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>West India</b></td><td>Gujarat, Maharashtra</td><td>CFA, warehousing, secondary distribution</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Our Approach</h2>
+          <span class="section__note">Structured mobilisation</span>
+        </div>
+        <div class="steps">
+          <div class="step"><b>01</b><h3>Understand</h3><p>Products, volumes, locations and pain points.</p></div>
+          <div class="step"><b>02</b><h3>Design</h3><p>Storage, manpower, transport and reporting model.</p></div>
+          <div class="step"><b>03</b><h3>Mobilise</h3><p>Facility, team, processes and documentation.</p></div>
+          <div class="step"><b>04</b><h3>Execute</h3><p>Daily operations with stock and dispatch control.</p></div>
+          <div class="step"><b>05</b><h3>Improve</h3><p>Review metrics and refine processes.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Industries We Serve</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Pharmaceuticals &amp; Healthcare</h3><p>Batch-wise inventory, expiry monitoring, documentation and distribution.</p></div>
+          <div class="card"><h3>FMCG &amp; Consumer Goods</h3><p>High-volume storage, fulfilment, distributor distribution and secondary transport.</p></div>
+          <div class="card"><h3>Agrochemicals &amp; Agriculture</h3><p>Storage coordination, batch tracking and dispatch planning.</p></div>
+          <div class="card"><h3>Industrial &amp; Engineering</h3><p>Material storage, spare-parts inventory and supply chain coordination.</p></div>
+          <div class="card"><h3>Automotive &amp; Auto Components</h3><p>Parts storage, scheduled dispatches and distribution management.</p></div>
+          <div class="card"><h3>E-commerce &amp; Retail</h3><p>Order processing, picking, packing, shipment coordination and returns.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact">
+          <div>
+            <h2>Let's Discuss Your Logistics Requirement</h2>
+            <p style="margin-bottom:14px">Share your requirement and our team will respond within 48 hours.</p>
+            <div class="contact__list">
+              <div><b>Corporate office:</b> Zion Skyfield, B-302, Beside Sun Optima, Shilaj Canal Road, Bopal, Ahmedabad – 380058, Gujarat, India</div>
+              <div><b>Email:</b> <a href="mailto:mangalya3plservices@gmail.com">mangalya3plservices@gmail.com</a><br><a href="mailto:hemal.soni@mangalya3plservices.com">hemal.soni@mangalya3plservices.com</a></div>
+              <div><b>Website:</b> www.mangalya3plservices.com</div>
+            </div>
+          </div>
+          <div class="contact__cta">
+            <a class="btn btn--primary" href="index.html#contact">Request a Proposal</a>
+            <p style="margin-top:10px;font-size:9.5px;color:var(--pale-blue)">Capability deck · 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        This document is an indicative capability overview. Service availability, facility locations and
+        commercial terms are confirmed based on project scope and feasibility. Photographs are representative.
+        © <span id="year">2026</span> Mangalya 3PL Services. All rights reserved.
+      </p>
+    </div>
+  </main>
+
+  <script src="assets/js/company-profile.min.js" defer></script>
+</body>
+</html>

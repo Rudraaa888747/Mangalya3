@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Block nothing by default. Update the Sitemap URL to your live domain.
+Sitemap: https://www.mangalya3plservices.com/sitemap.xml
